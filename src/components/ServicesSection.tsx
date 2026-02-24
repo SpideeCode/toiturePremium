@@ -5,23 +5,23 @@ import { motion } from "framer-motion";
 
 const services = [
   {
-    title: "Pose de Toiture",
-    description: "Solutions de toiture haut de gamme pour constructions neuves, adaptées à l'excellence architecturale bruxelloise.",
+    title: "Dépannage & Fuites",
+    description: "Intervention d'urgence pour localiser et réparer vos fuites d'eau, tuiles détériorées et problèmes d'infiltrations.",
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
   },
   {
-    title: "Toitures Écologiques",
-    description: "Matériaux durables, intégration solaire et isolation haute performance pour un avenir plus vert.",
+    title: "Rénovation Complète",
+    description: "Refonte totale de votre toiture (tuiles, ardoises, plate) pour assurer durabilité et étanchéité optimale.",
     image: "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=1200&q=80",
   },
   {
-    title: "Restauration Patrimoines",
-    description: "Préserver le caractère des bâtiments historiques de Bruxelles avec des techniques traditionnelles.",
+    title: "Isolation de Toiture",
+    description: "Réduisez vos factures grâce à une isolation normée et performante, pour de vraies économies d'énergie.",
     image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80",
   },
   {
-    title: "Ingénierie Sur Mesure",
-    description: "Conceptions structurelles personnalisées pour des toits uniques défiant les limites conventionnelles.",
+    title: "Entretien & Démoussage",
+    description: "Nettoyage en profondeur, traitement anti-mousse et vérification des corniches pour prolonger la vie de votre toit.",
     image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80",
   },
 ];
@@ -48,7 +48,7 @@ export default function ServicesSection() {
             transition={{ duration: 0.8 }}
             className="text-4xl md:text-6xl font-serif uppercase leading-tight"
           >
-            Nous façonnons chaque couche de votre structure.
+            L'expertise au service de votre toit, pour tous vos besoins.
           </motion.h2>
         </div>
 

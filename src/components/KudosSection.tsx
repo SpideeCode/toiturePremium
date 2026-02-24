@@ -13,12 +13,12 @@ const certifications = [
 
 export default function KudosSection() {
   return (
-    <section 
+    <section
       id="about"
       className="bg-dark py-32 md:py-48 px-8 md:px-20 text-white overflow-hidden"
     >
       <div className="container mx-auto">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1 }}
@@ -26,13 +26,13 @@ export default function KudosSection() {
         >
           <span className="text-gold tracking-[0.4em] uppercase text-sm mb-6">RECOMMANDATIONS</span>
           <h2 className="text-6xl md:text-8xl xl:text-[10rem] font-serif uppercase leading-[0.9] max-w-4xl">
-            La confiance des <span className="text-gold">maîtres</span> d'ouvrage.
+            La confiance de nos <span className="text-gold">clients</span>.
           </h2>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           {/* Testimonial */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
@@ -40,23 +40,23 @@ export default function KudosSection() {
           >
             <Quote className="text-gold opacity-50" size={60} />
             <p className="text-3xl md:text-4xl font-serif italic text-white/90 leading-snug">
-              "Travailler avec cette équipe a été une révélation. Leur souci du détail et leur capacité à traduire des visions architecturales complexes en réalité structurelle sont inégalés à Bruxelles."
+              "Une équipe hyper réactive, professionnelle et transparente sur les prix. Ils ont réparé notre fuite rapidement après la violente tempête, le travail est impeccable. Je recommande les yeux fermés."
             </p>
             <div className="flex flex-col">
-              <span className="text-xl font-bold uppercase tracking-widest">Julian Marceau</span>
-              <span className="text-white/50 uppercase tracking-widest text-sm">Architecte Principal, Studio M</span>
+              <span className="text-xl font-bold uppercase tracking-widest">Marie & Thomas</span>
+              <span className="text-white/50 uppercase tracking-widest text-sm">Propriétaires d'une maison de maître</span>
             </div>
           </motion.div>
 
           {/* Detail Image */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9, rotate: 2 }}
             whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
             className="lg:col-span-5 relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10"
           >
-            <Image 
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80" 
+            <Image
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80"
               alt="Architectural Detail"
               fill
               unoptimized
@@ -67,7 +67,7 @@ export default function KudosSection() {
         </div>
 
         {/* Certifications Logo Row */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 1 }}

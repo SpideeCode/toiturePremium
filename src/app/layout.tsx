@@ -16,8 +16,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Premium Roofing & Construction | Klindworth Style",
-  description: "High-performance, luxurious landing page for premium roofing services.",
+  title: "Toiture Premium | Rénovation, Réparation & Entretien",
+  description: "Votre expert en toiture pour tout dépannage urgent, rénovation complète, isolation et réparation de fuites. Devis gratuit pour tous types de toits.",
 };
 
 export default function RootLayout({

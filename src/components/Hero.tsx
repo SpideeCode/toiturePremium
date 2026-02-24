@@ -15,7 +15,7 @@ export default function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
 
   return (
-    <section 
+    <section
       ref={containerRef}
       className="relative min-h-[110vh] flex items-center px-8 md:px-20 py-32 overflow-hidden bg-dark"
     >
@@ -23,25 +23,24 @@ export default function Hero() {
         {/* Left Content */}
         <div className="flex flex-col gap-8 order-2 lg:order-1">
           <div className="overflow-hidden">
-            <motion.h1 
+            <motion.h1
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
               className="text-6xl md:text-8xl xl:text-9xl font-serif text-beige uppercase leading-[0.85]"
             >
-              L'Art de la <br />
-              <span className="text-gold">Toiture</span> <br />
-              D'Exception.
+              Votre Toiture. <br />
+              <span className="text-gold">Notre Métier.</span>
             </motion.h1>
           </div>
-          
-          <motion.p 
+
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.8 }}
             className="text-lg md:text-xl text-beige/70 max-w-md font-sans"
           >
-            Nous marions artisanat traditionnel et ingénierie moderne pour créer des toitures qui protègent et inspirent.
+            De la simple réparation à la rénovation complète. Une intervention rapide et soignée pour protéger votre habitation longuement. Devis gratuit.
           </motion.p>
 
           <motion.div
@@ -51,7 +50,7 @@ export default function Hero() {
           >
             <MagneticButton strength={20}>
               <button className="px-10 py-5 bg-gold text-dark rounded-full font-sans font-bold hover:bg-beige transition-colors duration-300 uppercase tracking-widest">
-                Découvrir nos projets
+                Demander un devis gratuit
               </button>
             </MagneticButton>
           </motion.div>
@@ -59,7 +58,7 @@ export default function Hero() {
 
         {/* Right Image with Mask & Parallax */}
         <div className="relative h-[60vh] lg:h-[80vh] w-full order-1 lg:order-2 flex justify-center items-center">
-          <motion.div 
+          <motion.div
             style={{ y }}
             className="relative w-full h-full"
           >
@@ -78,14 +77,14 @@ export default function Hero() {
                 <div className="absolute inset-0 bg-dark/20 group-hover:bg-dark/0 transition-colors duration-500" />
               </div>
             </div>
-            
+
             {/* Added geometric decorative elements */}
             <div className="absolute -top-10 -right-10 w-40 h-40 border-r border-t border-gold opacity-30 pointer-events-none" />
             <div className="absolute -bottom-10 -left-10 w-40 h-40 border-l border-b border-gold opacity-30 pointer-events-none" />
           </motion.div>
         </div>
       </div>
-      
+
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-1/3 h-full bg-gold/5 -z-0" />
     </section>
