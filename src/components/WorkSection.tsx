@@ -10,13 +10,13 @@ const projects = [
   {
     title: "Résidence Symétrie",
     category: "Toiture Résidentielle",
-    image: "https://images.unsplash.com/photo-1613416193054-d8302b5a67ef?w=1600&q=80",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80",
     color: "#D4AF37",
   },
   {
     title: "Les Jardins d'Élysée",
     category: "Ouvrage Commercial",
-    image: "https://images.unsplash.com/photo-1448630360428-6e23430f463b?w=1600&q=80",
+    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1600&q=80",
     color: "#B4975A",
   },
   {
@@ -27,34 +27,33 @@ const projects = [
   },
 ];
 
-const ProjectCard = ({ 
-  project, 
-  index, 
-  progress, 
-  total 
-}: { 
-  project: typeof projects[0]; 
-  index: number; 
-  progress: any; 
-  total: number 
+const ProjectCard = ({
+  project,
+  index,
+  progress,
+  total
+}: {
+  project: typeof projects[0];
+  index: number;
+  progress: any;
+  total: number
 }) => {
   const [isHovered, setIsHovered] = useState(false);
-  
-  // Each card has a specific window of movement (33% each since total is 3)
+
+  // Each card has a specific window of movement
   const segment = 1 / total;
   const start = index * segment;
   const end = (index + 1) * segment;
-  
+
   // y: coming from bottom
   const y = useTransform(progress, [start - 0.2, start], ["100%", "0%"]);
-  
+
   // scaleDown: shrink when the NEXT cards come in
   const scale = useTransform(progress, [end, end + 0.05], [1, 0.9]);
-  
+
   // Aggressive opacity: fade to 0 IMMEDIATELY when the next card starts its main range
-  // This prevents the overlapping "ghost" text shown in the screenshot
-  const opacity = useTransform(progress, [end - 0.02, end], [1, 0]);
-  
+  const opacity = useTransform(progress, [end - 0.02, end], [1, index === total - 1 ? 1 : 0]);
+
   const springConfig = { damping: 20, stiffness: 300, mass: 0.5 };
   const mouseX = useSpring(0, springConfig);
   const mouseY = useSpring(0, springConfig);
@@ -65,21 +64,21 @@ const ProjectCard = ({
   };
 
   return (
-    <motion.div 
-      style={{ 
+    <motion.div
+      style={{
         y: index === 0 ? 0 : y,
         scale,
         opacity,
         zIndex: index + 10,
       }}
-      className="absolute inset-0 h-screen w-full flex items-center justify-center overflow-hidden border-t border-white/10"
+      className="absolute inset-0 h-screen w-full bg-dark flex items-center justify-center overflow-hidden border-t border-white/10"
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="absolute inset-0 z-0 scale-110">
-        <Image 
-          src={project.image} 
+        <Image
+          src={project.image}
           alt={project.title}
           fill
           unoptimized
@@ -93,7 +92,7 @@ const ProjectCard = ({
       {/* Project Info - Bottom Left as requested */}
       <div className="container relative z-10 w-full h-full p-8 md:p-20 flex flex-col justify-end items-start text-left">
         <div className="max-w-4xl">
-          <motion.span 
+          <motion.span
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
@@ -101,7 +100,7 @@ const ProjectCard = ({
           >
             {project.category}
           </motion.span>
-          <motion.h3 
+          <motion.h3
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
@@ -139,12 +138,13 @@ export default function WorkSection() {
     target: containerRef,
     offset: ["start start", "end end"],
   });
-  
+
   return (
-    <section 
+    <section
       id="work"
       ref={containerRef}
-      className="relative bg-dark h-[400vh] w-full"
+      className="relative bg-dark w-full"
+      style={{ height: `calc(${projects.length * 125}vh + 25vh)` }}
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Sticky Title */}
@@ -157,10 +157,10 @@ export default function WorkSection() {
         {/* Project list stack */}
         <div className="relative w-full h-full">
           {projects.map((project, index) => (
-            <ProjectCard 
-              key={project.title} 
-              project={project} 
-              index={index} 
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={index}
               progress={scrollYProgress}
               total={projects.length}
             />

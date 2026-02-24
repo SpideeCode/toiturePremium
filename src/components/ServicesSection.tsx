@@ -22,27 +22,27 @@ const services = [
   {
     title: "Ingénierie Sur Mesure",
     description: "Conceptions structurelles personnalisées pour des toits uniques défiant les limites conventionnelles.",
-    image: "https://images.unsplash.com/photo-1449156001437-3a16d1daae39?w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80",
   },
 ];
 
 export default function ServicesSection() {
   return (
-    <section 
+    <section
       id="services"
       className="bg-beige py-32 px-8 md:px-20 text-dark"
       data-theme="light"
     >
       <div className="container mx-auto">
         <div className="flex flex-col items-center text-center mb-24 max-w-2xl mx-auto">
-          <motion.span 
+          <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             className="text-gold tracking-widest text-sm uppercase mb-4"
           >
             NOTRE EXPERTISE
           </motion.span>
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -54,7 +54,7 @@ export default function ServicesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
           {services.map((service, index) => (
-            <motion.div 
+            <motion.div
               key={service.title}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -62,8 +62,8 @@ export default function ServicesSection() {
               className="group"
             >
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-8 border border-dark/5 shadow-sm">
-                <Image 
-                  src={service.image} 
+                <Image
+                  src={service.image}
                   alt={service.title}
                   fill
                   unoptimized
@@ -82,7 +82,7 @@ export default function ServicesSection() {
           ))}
         </div>
       </div>
-      
+
       {/* Decorative center line */}
       <div className="hidden md:block absolute left-1/2 bottom-0 w-px h-24 bg-dark/10 transform -translate-x-1/2" />
     </section>
