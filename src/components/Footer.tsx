@@ -3,8 +3,10 @@
 import { motion } from "framer-motion";
 import { Send, ArrowRight } from "lucide-react";
 import MagneticButton from "./MagneticButton";
+import { useContact } from "@/context/ContactContext";
 
 export default function Footer() {
+  const { openContactModal } = useContact();
   return (
     <footer
       id="contact"
@@ -34,6 +36,7 @@ export default function Footer() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={openContactModal}
               className="group relative flex items-center justify-center gap-4 bg-dark text-beige px-16 py-8 rounded-full text-xl font-bold uppercase tracking-widest overflow-hidden transition-all duration-500"
             >
               <span className="relative z-10">NOUS CONTACTER</span>
@@ -46,30 +49,27 @@ export default function Footer() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 border-t border-dark/10 pt-16">
-          <div className="lg:col-span-8 flex flex-col md:flex-row gap-12 md:gap-24 uppercase tracking-[0.2em] font-sans text-sm font-bold opacity-60">
+          <div className="lg:col-span-12 flex flex-col md:flex-row gap-12 md:gap-24 uppercase tracking-[0.2em] font-sans text-sm font-bold opacity-60">
             <a href="#work" className="hover:text-gold transition-colors">PROJETS</a>
             <a href="#services" className="hover:text-gold transition-colors">EXPERTISE</a>
             <a href="#about" className="hover:text-gold transition-colors">À PROPOS</a>
             <a href="#contact" className="hover:text-gold transition-colors">CONTACT</a>
           </div>
-
-          <div className="lg:col-span-4 flex flex-col items-start md:items-end">
-            <h4 className="text-sm font-bold uppercase tracking-widest mb-6 opacity-30">Newsletter</h4>
-            <form className="relative w-full max-w-sm flex items-center border-b border-dark/20 pb-2 group focus-within:border-gold transition-colors">
-              <input
-                type="email"
-                placeholder="VOTRE EMAIL"
-                className="bg-transparent border-none outline-none w-full uppercase tracking-widest text-xs py-2 pr-12"
-              />
-              <button type="submit" className="absolute right-0 hover:text-gold transition-colors">
-                <Send size={18} />
-              </button>
-            </form>
-          </div>
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center w-full pt-16 mt-16 border-t border-dark/5 text-[10px] tracking-[0.3em] uppercase opacity-30">
           <span>© 2024 TOITURE PREMIUM. TOUS DROITS RÉSERVÉS.</span>
+          <span className="mt-4 md:mt-0">
+            SITE RÉALISÉ PAR{" "}
+            <a 
+              href="https://www.webora-da.be" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="hover:text-gold transition-colors decoration-gold underline-offset-4 hover:underline"
+            >
+              WEBORA-DA
+            </a>
+          </span>
           <div className="flex gap-8 mt-4 md:mt-0">
             <a href="#" className="hover:text-gold transition-colors">Confidentialité</a>
             <a href="#" className="hover:text-gold transition-colors">Mentions Légales</a>

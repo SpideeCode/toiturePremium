@@ -3,9 +3,11 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import MagneticButton from "@/components/MagneticButton";
+import MagneticButton from "./MagneticButton";
+import { useContact } from "@/context/ContactContext";
 
 export default function Hero() {
+  const { openContactModal } = useContact();
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -49,7 +51,10 @@ export default function Hero() {
             transition={{ delay: 1, duration: 0.5 }}
           >
             <MagneticButton strength={20}>
-              <button className="px-10 py-5 bg-gold text-dark rounded-full font-sans font-bold hover:bg-beige transition-colors duration-300 uppercase tracking-widest">
+              <button 
+                onClick={openContactModal}
+                className="px-10 py-5 bg-gold text-dark rounded-full font-sans font-bold hover:bg-beige transition-colors duration-300 uppercase tracking-widest"
+              >
                 Demander un devis gratuit
               </button>
             </MagneticButton>

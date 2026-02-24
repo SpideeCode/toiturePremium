@@ -4,6 +4,9 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import FullscreenMenu from "@/components/FullscreenMenu";
+import Header from "@/components/Header";
+import { ContactProvider } from "@/context/ContactContext";
+import ContactModal from "@/components/ContactModal";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -30,11 +33,15 @@ export default function RootLayout({
       <body
         className={`${playfair.variable} ${inter.variable} antialiased relative`}
       >
-        <CustomCursor />
-        <FullscreenMenu />
-        <SmoothScroll>
-          {children}
-        </SmoothScroll>
+        <ContactProvider>
+          <Header />
+          <CustomCursor />
+          <FullscreenMenu />
+          <SmoothScroll>
+            {children}
+          </SmoothScroll>
+          <ContactModal />
+        </ContactProvider>
       </body>
     </html>
   );
