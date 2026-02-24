@@ -1,0 +1,90 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+
+const services = [
+  {
+    title: "Pose de Toiture",
+    description: "Solutions de toiture haut de gamme pour constructions neuves, adaptées à l'excellence architecturale bruxelloise.",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
+  },
+  {
+    title: "Toitures Écologiques",
+    description: "Matériaux durables, intégration solaire et isolation haute performance pour un avenir plus vert.",
+    image: "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=1200&q=80",
+  },
+  {
+    title: "Restauration Patrimoines",
+    description: "Préserver le caractère des bâtiments historiques de Bruxelles avec des techniques traditionnelles.",
+    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80",
+  },
+  {
+    title: "Ingénierie Sur Mesure",
+    description: "Conceptions structurelles personnalisées pour des toits uniques défiant les limites conventionnelles.",
+    image: "https://images.unsplash.com/photo-1449156001437-3a16d1daae39?w=1200&q=80",
+  },
+];
+
+export default function ServicesSection() {
+  return (
+    <section 
+      id="services"
+      className="bg-beige py-32 px-8 md:px-20 text-dark"
+      data-theme="light"
+    >
+      <div className="container mx-auto">
+        <div className="flex flex-col items-center text-center mb-24 max-w-2xl mx-auto">
+          <motion.span 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            className="text-gold tracking-widest text-sm uppercase mb-4"
+          >
+            NOTRE EXPERTISE
+          </motion.span>
+          <motion.h2 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-4xl md:text-6xl font-serif uppercase leading-tight"
+          >
+            Nous façonnons chaque couche de votre structure.
+          </motion.h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+          {services.map((service, index) => (
+            <motion.div 
+              key={service.title}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1, duration: 0.8 }}
+              className="group"
+            >
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-8 border border-dark/5 shadow-sm">
+                <Image 
+                  src={service.image} 
+                  alt={service.title}
+                  fill
+                  unoptimized
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-dark/10 group-hover:bg-dark/0 transition-colors duration-500" />
+              </div>
+              <h3 className="text-2xl md:text-3xl font-serif mb-4 uppercase tracking-wide">
+                {service.title}
+              </h3>
+              <p className="text-dark/70 font-sans leading-relaxed text-lg max-w-md">
+                {service.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+      
+      {/* Decorative center line */}
+      <div className="hidden md:block absolute left-1/2 bottom-0 w-px h-24 bg-dark/10 transform -translate-x-1/2" />
+    </section>
+  );
+}
