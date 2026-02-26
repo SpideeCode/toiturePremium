@@ -40,19 +40,28 @@ const ProjectCard = ({
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
-  // Each card has a specific window of movement
-  const segment = 1 / total;
-  const start = index * segment;
-  const end = (index + 1) * segment;
+  // We split the progress into 'stay' parts and 'transition' parts
+  // so each item stays on screen for the exactly same amount of scroll
+  const stayParts = 2; // Time the card stays static
+  const transitionParts = 1; // Time the next card takes to slide over it
+  const totalParts = total * stayParts + (total - 1) * transitionParts;
+
+  const S = stayParts / totalParts;
+  const T = transitionParts / totalParts;
+
+  const cardStart = index * (S + T);
+  const transitionStart = cardStart - T;
+  const transitionEnd = cardStart;
+  const stayEnd = cardStart + S;
 
   // y: coming from bottom
-  const y = useTransform(progress, [start - 0.2, start], ["100%", "0%"]);
+  const y = useTransform(progress, [transitionStart, transitionEnd], ["100%", "0%"]);
 
-  // scaleDown: shrink when the NEXT cards come in
-  const scale = useTransform(progress, [end, end + 0.05], [1, 0.9]);
+  // scaleDown: shrink gently while the NEXT card comes in
+  const scale = useTransform(progress, [stayEnd, stayEnd + T], [1, 0.9]);
 
-  // Aggressive opacity: fade to 0 IMMEDIATELY when the next card starts its main range
-  const opacity = useTransform(progress, [end - 0.02, end], [1, index === total - 1 ? 1 : 0]);
+  // Aggressive opacity: fade to 0 when the next card is almost fully in
+  const opacity = useTransform(progress, [stayEnd + T * 0.8, stayEnd + T], [1, index === total - 1 ? 1 : 0]);
 
   const springConfig = { damping: 20, stiffness: 300, mass: 0.5 };
   const mouseX = useSpring(0, springConfig);
