@@ -31,8 +31,8 @@ export default function Hero() {
               transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
               className="text-6xl md:text-8xl xl:text-9xl font-serif text-beige uppercase leading-[0.85]"
             >
-              Votre Toiture. <br />
-              <span className="text-gold">Notre Métier.</span>
+              Votre Demeure. <br />
+              <span className="text-gold">Notre Passion.</span>
             </motion.h1>
           </div>
 
@@ -42,7 +42,7 @@ export default function Hero() {
             transition={{ delay: 0.8, duration: 0.8 }}
             className="text-lg md:text-xl text-beige/70 max-w-md font-sans"
           >
-            De la simple réparation à la rénovation complète. Une intervention rapide et soignée pour protéger votre habitation longuement. Devis gratuit.
+            De la recherche du bien parfait à l'acquisition de votre résidence de prestige. Un accompagnement sur-mesure et confidentiel. Estimation offerte.
           </motion.p>
 
           <motion.div
@@ -55,7 +55,7 @@ export default function Hero() {
                 onClick={openContactModal}
                 className="px-10 py-5 bg-gold text-dark rounded-full font-sans font-bold hover:bg-beige transition-colors duration-300 uppercase tracking-widest"
               >
-                Demander un devis gratuit
+                Découvrir nos biens
               </button>
             </MagneticButton>
           </motion.div>

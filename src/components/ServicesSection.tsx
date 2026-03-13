@@ -5,23 +5,23 @@ import { motion } from "framer-motion";
 
 const services = [
   {
-    title: "Dépannage & Fuites",
-    description: "Intervention d'urgence pour localiser et réparer vos fuites d'eau, tuiles détériorées et problèmes d'infiltrations.",
+    title: "Vente & Acquisition",
+    description: "Accompagnement personnalisé pour l'achat ou la vente de votre bien d'exception, avec une discrétion absolue.",
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
   },
   {
-    title: "Rénovation Complète",
-    description: "Refonte totale de votre toiture (tuiles, ardoises, plate) pour assurer durabilité et étanchéité optimale.",
+    title: "Estimation Prestige",
+    description: "Évaluation précise et confidentielle de la valeur de votre propriété par nos experts du marché international.",
     image: "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=1200&q=80",
   },
   {
-    title: "Isolation de Toiture",
-    description: "Réduisez vos factures grâce à une isolation normée et performante, pour de vraies économies d'énergie.",
+    title: "Chasseur de Biens",
+    description: "Recherche sur-mesure de propriétés rares et \"off-market\" correspondant exactement à vos critères d'exigence.",
     image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80",
   },
   {
-    title: "Entretien & Démoussage",
-    description: "Nettoyage en profondeur, traitement anti-mousse et vérification des corniches pour prolonger la vie de votre toit.",
+    title: "Gestion Privée",
+    description: "Service complet de conciergerie et d'administration de vos propriétés haut de gamme, pour une sérénité totale.",
     image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80",
   },
 ];
@@ -48,7 +48,7 @@ export default function ServicesSection() {
             transition={{ duration: 0.8 }}
             className="text-4xl md:text-6xl font-serif uppercase leading-tight"
           >
-            L'expertise au service de votre toit, pour tous vos besoins.
+            L'expertise au service de l'immobilier d'exception.
           </motion.h2>
         </div>
 

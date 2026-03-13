@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
 
 const certifications = [
-  { name: "ENERGY STAR" },
-  { name: "GAF" },
-  { name: "NRCA" },
-  { name: "SAFETY FIRST" },
+  { name: "LUXURY ESTATE" },
+  { name: "CHRISTIE'S" },
+  { name: "SOTHEBY'S" },
+  { name: "LEADING RE" },
 ];
 
 export default function KudosSection() {
@@ -40,11 +40,11 @@ export default function KudosSection() {
           >
             <Quote className="text-gold opacity-50" size={60} />
             <p className="text-3xl md:text-4xl font-serif italic text-white/90 leading-snug">
-              "Une équipe hyper réactive, professionnelle et transparente sur les prix. Ils ont réparé notre fuite rapidement après la violente tempête, le travail est impeccable. Je recommande les yeux fermés."
+              "Une équipe hyper réactive, discrète et professionnelle. Ils ont trouvé notre propriété de rêve en un temps record, un accompagnement sur-mesure exceptionnel. Nous recommandons les yeux fermés."
             </p>
             <div className="flex flex-col">
               <span className="text-xl font-bold uppercase tracking-widest">Marie & Thomas</span>
-              <span className="text-white/50 uppercase tracking-widest text-sm">Propriétaires d'une maison de maître</span>
+              <span className="text-white/50 uppercase tracking-widest text-sm">Acquéreurs d'une propriété d'exception</span>
             </div>
           </motion.div>
 

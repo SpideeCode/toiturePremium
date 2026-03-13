@@ -8,20 +8,20 @@ import { cn } from "@/lib/utils";
 
 const projects = [
   {
-    title: "Rénovation Toiture Tuiles",
-    category: "Toiture Inclinée & Tuiles",
+    title: "Villa Contemporaine",
+    category: "Propriété d'Architecte",
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80",
     color: "#D4AF37",
   },
   {
-    title: "Réparation Urgente",
-    category: "Intervention Rapide",
+    title: "Manoir Historique",
+    category: "Demeure de Caractère",
     image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1600&q=80",
     color: "#B4975A",
   },
   {
-    title: "Isolation Toit Plat",
-    category: "Rénovation Énergétique",
+    title: "Penthouse Vue Mer",
+    category: "Appartement de Prestige",
     image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1600&q=80",
     color: "#8B7355",
   },
@@ -159,7 +159,7 @@ export default function WorkSection() {
         {/* Sticky Title */}
         <div className="absolute top-0 left-0 h-40 w-full flex items-center px-8 md:px-20 z-[100] pointer-events-none">
           <h2 className="text-2xl font-sans text-white/40 uppercase tracking-[0.5em] font-light">
-            PROJETS SÉLECTIONNÉS
+            PROPRIÉTÉS EXCLUSIVES
           </h2>
         </div>
 

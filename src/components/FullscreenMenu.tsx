@@ -6,9 +6,9 @@ import { X, Menu } from "lucide-react";
 import MagneticButton from "./MagneticButton";
 
 const menuLinks = [
-  { name: "PROJETS", href: "#work" },
-  { name: "SERVICES", href: "#services" },
-  { name: "À PROPOS", href: "#about" },
+  { name: "PROPRIÉTÉS", href: "#work" },
+  { name: "NOTRE EXPERTISE", href: "#services" },
+  { name: "NOTRE MAISON", href: "#about" },
   { name: "CONTACT", href: "#contact" },
 ];
 
